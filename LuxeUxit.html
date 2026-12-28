@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+  <title>Luxe Uxit Sensi</title>
+  <meta name="description" content="Luxe Uxit Sensi - Free Fire Headshot Sensitivity Optimizer" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            purple: {
+              500: '#8b5cf6',
+              600: '#7c3aed',
+              700: '#6d28d9',
+              900: '#4c1d95',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --bg: #000000;
+      --fg: #ffffff;
+      --card: #0d0d1a;
+      --purple: #8b5cf6;
+      --purple-600: #7c3aed;
+      --purple-700: #6d28d9;
+      --purple-900: #4c1d95;
+      --red: #ff2222;
+      --red-glow: rgba(255,34,34,0.6);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInScale {
+      from { opacity: 0; transform: scale(0.7); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    @keyframes slideInLeft {
+      from { opacity: 0; transform: translateX(-10px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 0.2; }
+      50% { opacity: 0.4; }
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.5s ease-out forwards;
+      opacity: 0;
+    }
+    .animate-fade-in-scale {
+      animation: fadeInScale 0.4s ease-out forwards;
+    }
+    .animate-slide-in-left {
+      animation: slideInLeft 0.4s ease-out forwards;
+      opacity: 0;
+    }
+    .animate-pulse-slow {
+      animation: pulse 2s ease-in-out infinite;
+    }
+    .animate-spin {
+      animation: spin 1s linear infinite;
+    }
+    .stagger-1 { animation-delay: 0.08s; }
+    .stagger-2 { animation-delay: 0.16s; }
+    .stagger-3 { animation-delay: 0.24s; }
+    .stagger-4 { animation-delay: 0.32s; }
+    .stagger-5 { animation-delay: 0.40s; }
+    .stagger-6 { animation-delay: 0.48s; }
+    .stagger-7 { animation-delay: 0.56s; }
+    .stagger-8 { animation-delay: 0.64s; }
+
+    /* Grid background */
+    .grid-bg {
+      background-image: linear-gradient(to right, rgba(128,128,128,0.07) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(128,128,128,0.07) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #0d0d1a; }
+    ::-webkit-scrollbar-thumb { background: #4c1d95; border-radius: 3px; }
+
+    /* Selection */
+    ::selection { background: rgba(139,92,246,0.3); }
+
+    /* Select styling */
+    select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      padding-right: 36px;
+    }
+
+    /* Active states */
+    .btn-active:active { transform: scale(0.95); }
+
+    /* Glow effects */
+    .glow-red {
+      text-shadow: 0 0 12px var(--red-glow);
+    }
+    .shadow-purple {
+      box-shadow: 0 0 30px -10px rgba(139,92,246,0.2);
+    }
+    .shadow-purple-lg {
+      box-shadow: 0 0 40px -10px rgba(139,92,246,0.3);
+    }
+    .shadow-purple-btn {
+      box-shadow: 0 0 20px -5px rgba(139,92,246,0.5);
+    }
+    .shadow-purple-btn:hover {
+      box-shadow: 0 0 25px -5px rgba(139,92,246,0.7);
+    }
+    .shadow-whatsapp {
+      box-shadow: 0 0 20px -5px rgba(37,211,102,0.4);
+    }
+    .shadow-whatsapp:hover {
+      box-shadow: 0 0 25px -5px rgba(37,211,102,0.6);
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-black text-white">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 border-b border-purple-900/30 bg-black/80 backdrop-blur-md">
+    <div class="max-w-4xl mx-auto px-4 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <div class="relative flex items-center justify-center w-8 h-8">
+          <div class="absolute inset-0 bg-green-500 rounded-full animate-pulse-slow"></div>
+          <div class="w-2 h-2 bg-green-500 rounded-full relative z-10"></div>
+        </div>
+        <span class="text-xs font-mono text-green-400 uppercase tracking-wider hidden sm:inline-block">System Status: Online</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <!-- Crosshair Icon -->
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg>
+        <h1 class="text-xl sm:text-2xl font-black tracking-widest uppercase">Luxe Uxit Sensi · OB56</h1>
+      </div>
+      <!-- Settings Icon -->
+      <button class="text-gray-400 hover:text-white hover:bg-purple-900/20 rounded-full p-2 transition-colors">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 py-12 pb-24">
+
+    <!-- Hero -->
+    <div class="text-center mb-12 space-y-4">
+      <h2 class="text-4xl sm:text-6xl font-black tracking-tighter uppercase bg-clip-text text-transparent bg-gradient-to-br from-white to-gray-500">
+        Aim Head Optimized
+      </h2>
+      <p class="text-gray-400 font-mono text-sm sm:text-base max-w-xl mx-auto">
+        Enter device info to retrieve optimized headshot sensitivity matrix.
+      </p>
+    </div>
+
+    <!-- Input Form -->
+    <div class="shadow-purple border border-purple-600/30 rounded-2xl p-6 mb-12" style="background: var(--card);">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+
+        <!-- Device Model -->
+        <div class="space-y-2">
+          <label class="text-xs font-mono text-purple-300 uppercase tracking-widest flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
+            Device Model
+          </label>
+          <input id="modelInput" type="text" placeholder="e.g. Samsung Galaxy A53 or iPhone 13"
+            class="w-full h-12 px-3 rounded-lg border font-mono text-sm bg-black/50 border-purple-900/50 focus:outline-none focus:ring-2 focus:ring-purple-500 text-white placeholder-gray-500"
+            onkeydown="if(event.key==='Enter')generateSensitivity()">
+        </div>
+
+        <!-- RAM -->
+        <div class="space-y-2">
+          <label class="text-xs font-mono text-purple-300 uppercase tracking-widest flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg>
+            GB RAM
+          </label>
+          <select id="ramSelect" class="w-full h-12 px-3 rounded-lg border font-mono text-sm bg-black/50 border-purple-900/50 focus:outline-none focus:ring-2 focus:ring-purple-500 text-white">
+            <option value="1">1GB</option>
+            <option value="2">2GB</option>
+            <option value="3">3GB</option>
+            <option value="4" selected>4GB</option>
+            <option value="6">6GB</option>
+            <option value="8">8GB</option>
+            <option value="12">12GB</option>
+            <option value="16">16GB</option>
+          </select>
+        </div>
+
+        <!-- Year -->
+        <div class="space-y-2">
+          <label class="text-xs font-mono text-purple-300 uppercase tracking-widest flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>
+            Year Device Was Made
+          </label>
+          <select id="yearSelect" class="w-full h-12 px-3 rounded-lg border font-mono text-sm bg-black/50 border-purple-900/50 focus:outline-none focus:ring-2 focus:ring-purple-500 text-white max-h-[300px]">
+          </select>
+        </div>
+
+        <!-- DPI -->
+        <div class="space-y-2">
+          <label class="text-xs font-mono text-purple-300 uppercase tracking-widest flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+            Current Smallest Width
+            <span class="text-gray-600 normal-case tracking-normal font-normal text-xs">- optional, Android only</span>
+          </label>
+          <input id="dpiInput" type="text" placeholder="Leave blank - app will tell you what to set it to"
+            class="w-full h-12 px-3 rounded-lg border font-mono text-sm bg-black/50 border-purple-900/50 focus:outline-none focus:ring-2 focus:ring-purple-500 text-white placeholder-gray-500"
+            inputmode="numeric" oninput="this.value=this.value.replace(/\D/g,'')">
+          <p class="text-xs text-gray-600 font-mono">Optional: Settings - Developer Options - Smallest Width - leave blank for best results</p>
+        </div>
+      </div>
+
+      <!-- DPI Mode Selector -->
+      <div class="space-y-2 mb-6">
+        <label class="text-xs font-mono text-purple-300 uppercase tracking-widest flex items-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+          DPI Mode
+          <span class="text-gray-600 normal-case tracking-normal font-normal text-xs">- which DPI setup do you use?</span>
+        </label>
+        <div class="grid grid-cols-3 gap-2" id="dpiModeContainer">
+          <button onclick="setDpiMode('low')" data-dpi="low" class="dpi-mode-btn flex flex-col items-center gap-1 p-3 rounded-xl border text-center transition-all bg-black/40 border-gray-800 text-gray-400 hover:border-purple-700/50 hover:text-gray-200">
+            <span class="text-xl leading-none">&#x1F4C9;</span>
+            <span class="text-xs font-bold font-mono">Low DPI</span>
+            <span class="text-[11px] font-mono font-black text-gray-600">320dp</span>
+            <span class="text-[10px] text-gray-500 font-mono leading-tight">Budget / slow screen</span>
+          </button>
+          <button onclick="setDpiMode('default')" data-dpi="default" class="dpi-mode-btn flex flex-col items-center gap-1 p-3 rounded-xl border text-center transition-all bg-purple-900/40 border-purple-500/70 text-white">
+            <span class="text-xl leading-none">&#x1F3AF;</span>
+            <span class="text-xs font-bold font-mono">Default</span>
+            <span class="text-[11px] font-mono font-black text-purple-300">Auto</span>
+            <span class="text-[10px] text-gray-500 font-mono leading-tight">Auto for your device</span>
+          </button>
+          <button onclick="setDpiMode('high')" data-dpi="high" class="dpi-mode-btn flex flex-col items-center gap-1 p-3 rounded-xl border text-center transition-all bg-black/40 border-gray-800 text-gray-400 hover:border-purple-700/50 hover:text-gray-200">
+            <span class="text-xl leading-none">&#x1F4C8;</span>
+            <span class="text-xs font-bold font-mono">High DPI</span>
+            <span class="text-[11px] font-mono font-black text-gray-600">395-500dp</span>
+            <span class="text-[10px] text-gray-500 font-mono leading-tight">Pro / fast screen</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Play Style Selector -->
+      <div class="space-y-2 mb-8">
+        <label class="text-xs font-mono text-purple-300 uppercase tracking-widest flex items-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="10" y1="12" y2="12"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="15" x2="15.01" y1="13" y2="13"/><line x1="18" x2="18.01" y1="11" y2="11"/><rect width="20" height="12" x="2" y="6" rx="2"/></svg>
+          Gameplay Style
+          <span class="text-gray-600 normal-case tracking-normal font-normal text-xs">- pick your combat preference</span>
+        </label>
+        <div class="grid grid-cols-3 gap-2" id="playStyleContainer">
+          <button onclick="setPlayStyle('aggressive')" data-style="aggressive" class="play-style-btn flex flex-col items-center gap-1 p-3 rounded-xl border text-center transition-all bg-black/40 border-gray-800 text-gray-400 hover:border-gray-600 hover:text-gray-200">
+            <span class="text-2xl leading-none">&#x1F525;</span>
+            <span class="text-xs font-bold font-mono">Aggressive</span>
+            <span class="text-[10px] text-gray-400 font-mono leading-tight mt-0.5">Fast close-range - aim flies to target</span>
+          </button>
+          <button onclick="setPlayStyle('balanced')" data-style="balanced" class="play-style-btn flex flex-col items-center gap-1 p-3 rounded-xl border text-center transition-all bg-blue-950/40 border-blue-600/60 text-white">
+            <span class="text-2xl leading-none">&#x2696;&#xFE0F;</span>
+            <span class="text-xs font-bold font-mono">Balanced</span>
+            <span class="text-[10px] text-gray-400 font-mono leading-tight mt-0.5">All-round default gameplay</span>
+          </button>
+          <button onclick="setPlayStyle('smooth')" data-style="smooth" class="play-style-btn flex flex-col items-center gap-1 p-3 rounded-xl border text-center transition-all bg-black/40 border-gray-800 text-gray-400 hover:border-gray-600 hover:text-gray-200">
+            <span class="text-2xl leading-none">&#x1F3AF;</span>
+            <span class="text-xs font-bold font-mono">Smooth</span>
+            <span class="text-[10px] text-gray-400 font-mono leading-tight mt-0.5">Drag headshot - controlled precision</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Generate Button -->
+      <button id="generateBtn" onclick="generateSensitivity()"
+        class="w-full h-14 bg-purple-600 hover:bg-purple-500 text-white font-bold tracking-widest uppercase text-base shadow-purple-btn transition-all disabled:opacity-50 rounded-lg flex items-center justify-center gap-2">
+        <span id="generateBtnText">Generate Sensitivity</span>
+      </button>
+    </div>
+
+    <!-- Results Container -->
+    <div id="resultsContainer" class="hidden">
+      <div id="resultsCard" class="shadow-purple-lg border border-purple-600/50 rounded-2xl p-6 sm:p-8 relative overflow-hidden grid-bg" style="background: var(--card);">
+        <div id="resultsContent" class="relative z-10 space-y-10">
+          <!-- Dynamic content inserted here -->
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+
+// ==================== DATA ====================
+
+const PC_KEYWORDS = ["bluestacks","ldplayer","ld player","noxplayer","nox player","memu","gameloop","game loop","emulator","windows pc","desktop","laptop","computer"];
+
+const highEndDevices = [
+  "s21","s22","s23","s24","s25","note20","note 20","note10","note 10",
+  "oneplus 9","oneplus 10","oneplus 11","oneplus 12","oneplus 13",
+  "pixel 6","pixel 7","pixel 8","pixel 9","poco f3","poco f4","poco f5",
+  "poco x5 pro","poco x6 pro","poco x3 pro","redmi k50","redmi k60","redmi k70",
+  "iqoo","rog phone","black shark","realme gt","find x","vivo x",
+  "iphone 12","iphone 13","iphone 14","iphone 15","iphone 16",
+  "pro max","ultra","fold","flip","camon 20 pro","camon 30",
+];
+
+const lowEndDevices = [
+  "pop5","pop 5","pop6","pop 6","pop7","pop 7","pop8","pop 8","pop9","pop 9",
+  "hot11","hot 11","hot12","hot 12","hot13","hot 13","hot14","hot 14","hot15","hot 15",
+  "spark 9","spark9","spark 10","spark10","spark go",
+  "galaxy j1","galaxy j2","galaxy j3","galaxy j4","galaxy j5",
+  "galaxy j6","galaxy j7","galaxy j8","galaxy j9",
+  "j6 plus","j6+","j7 plus","j7+","j7 core","j7 prime","j7 nxt","j7 pro","j7 duo","j7 nxt",
+  "samsung j1","samsung j2","samsung j3","samsung j4","samsung j5",
+  "samsung j6","samsung j7","samsung j8",
+  " a03"," a04"," a02","a03s","a04s","a03 core","a13 ","galaxy a13",
+  "galaxy a01","galaxy a02","galaxy a10","galaxy a11","galaxy a12",
+  "y12","y15","y16","y17","y20","y21","y01",
+  "iphone 6","iphone 7","iphone 8","iphone se",
+  "c11","c15","c20","c21","narzo 50i","narzo 50a",
+  "g20","g22","g10","redmi 6a","redmi 7a","redmi 8a","redmi 9a","redmi 9c",
+  "itel ","itel a","itel p","tecno pop",
+];
+
+const DEVICE_BOOSTS = [
+  { keywords: ["galaxy j2 pro","galaxy j2 core","j2 core","j2 pro"], boost: 7 },
+  { keywords: ["galaxy j6+","galaxy j6 plus","j6 plus","j6+"], boost: 5 },
+  { keywords: ["galaxy j7+","galaxy j7 plus","j7 plus","j7+","j7 core","j7 nxt","j7 prime","j7 pro","j7 duo"], boost: 5 },
+  { keywords: ["galaxy j6","samsung j6"," j6 ","j6 "], boost: 5 },
+  { keywords: ["galaxy j4","samsung j4","galaxy j3","samsung j3","galaxy j2","samsung j2"], boost: 6 },
+  { keywords: ["galaxy a01","galaxy a02","galaxy a03","a02s","a03s","a03 core"], boost: 5 },
+  { keywords: ["galaxy a10 ","galaxy a10s","galaxy a11","galaxy a12"], boost: 4 },
+  { keywords: ["tecno pop","itel "], boost: 6 },
+  { keywords: ["redmi 6a","redmi 7a","redmi 8a"], boost: 5 },
+  { keywords: ["redmi 9a","redmi 9c"], boost: 4 },
+  { keywords: ["infinix hot 7","infinix hot 8","hot 7 ","hot 8 "], boost: 5 },
+];
+
+const WEAPON_CATEGORIES = ["All", "Pistol", "Shotgun", "SMG", "AR", "Sniper", "DMR"];
+
+const WEAPON_PRESETS = [
+  // Pistols
+  { key: "deagle", name: "Desert Eagle", category: "Pistol", icon: "&#x1F52B;", offsets: { general:6, redDot:4, scope2x:-8, scope4x:-10, freeLook:2, sniperScope:-18 }, tip: "Aim at chest, snap upward fast - Desert Eagle rewards quick hipfire drags" },
+  { key: "m500", name: "M500", category: "Pistol", icon: "&#x1F52B;", offsets: { general:5, redDot:3, scope2x:-8, scope4x:-10, freeLook:2, sniperScope:-18 }, tip: "Single-shot pistol - one clean drag per bullet, make it count" },
+  { key: "usp", name: "USP", category: "Pistol", icon: "&#x1F52B;", offsets: { general:4, redDot:3, scope2x:-8, scope4x:-10, freeLook:2, sniperScope:-18 }, tip: "Light recoil pistol - smooth drag with each shot" },
+  { key: "g18", name: "G18", category: "Pistol", icon: "&#x1F52B;", offsets: { general:6, redDot:5, scope2x:-8, scope4x:-10, freeLook:3, sniperScope:-18 }, tip: "Full auto pistol - short fast drag at close range, high general needed" },
+  { key: "rhino", name: "Rhino", category: "Pistol", icon: "&#x1F52B;", offsets: { general:5, redDot:3, scope2x:-8, scope4x:-10, freeLook:2, sniperScope:-18 }, tip: "Revolver - one drag per shot, aim low and pull up firmly" },
+  // Shotguns
+  { key: "m1887", name: "M1887", category: "Shotgun", icon: "&#x1F4A5;", offsets: { general:8, redDot:6, scope2x:-15, scope4x:-15, freeLook:5, sniperScope:-20 }, tip: "Rush in and drag upward hard - M1887 one-shots at close range with clean headshot" },
+  { key: "winchester", name: "Winchester", category: "Shotgun", icon: "&#x1F4A5;", offsets: { general:7, redDot:5, scope2x:-12, scope4x:-12, freeLook:4, sniperScope:-18 }, tip: "Lever action - pump and drag per shot, keep angle consistent" },
+  { key: "m1014", name: "M1014", category: "Shotgun", icon: "&#x1F4A5;", offsets: { general:6, redDot:4, scope2x:-12, scope4x:-12, freeLook:4, sniperScope:-18 }, tip: "Semi-auto shotgun - fire rapidly while dragging, high general helps consistent headshots" },
+  { key: "spas12", name: "SPAS12", category: "Shotgun", icon: "&#x1F4A5;", offsets: { general:6, redDot:4, scope2x:-12, scope4x:-12, freeLook:4, sniperScope:-18 }, tip: "Heavy shotgun - aim low and drag sharply, each pellet counts" },
+  { key: "mag7", name: "MAG-7", category: "Shotgun", icon: "&#x1F4A5;", offsets: { general:7, redDot:5, scope2x:-12, scope4x:-12, freeLook:4, sniperScope:-18 }, tip: "Compact shotgun - works well at door fights with a fast drag" },
+  { key: "chargebuster", name: "Charge Buster", category: "Shotgun", icon: "&#x1F4A5;", offsets: { general:5, redDot:3, scope2x:-10, scope4x:-10, freeLook:3, sniperScope:-15 }, tip: "Charge and release - hold fire until fully charged, drag on release" },
+  // SMGs
+  { key: "ump", name: "UMP", category: "SMG", icon: "&#x26A1;", offsets: { general:3, redDot:5, scope2x:2, scope4x:-5, freeLook:0, sniperScope:-12 }, tip: "Spray at chest and drag up smoothly - UMP's fire rate makes drag feel natural" },
+  { key: "mp40", name: "MP40", category: "SMG", icon: "&#x26A1;", offsets: { general:5, redDot:5, scope2x:-2, scope4x:-6, freeLook:2, sniperScope:-14 }, tip: "Full auto drag - MP40 fires so fast the drag barely needs to move" },
+  { key: "thompson", name: "Thompson", category: "SMG", icon: "&#x26A1;", offsets: { general:3, redDot:4, scope2x:0, scope4x:-5, freeLook:0, sniperScope:-12 }, tip: "Steady spray drag - aim belly level and ride the drag upward" },
+  { key: "vector", name: "Vector", category: "SMG", icon: "&#x26A1;", offsets: { general:5, redDot:5, scope2x:-2, scope4x:-8, freeLook:2, sniperScope:-14 }, tip: "Fastest SMG - tiny drag needed, stay close and snap up" },
+  { key: "p90", name: "P90", category: "SMG", icon: "&#x26A1;", offsets: { general:2, redDot:4, scope2x:3, scope4x:-3, freeLook:0, sniperScope:-10 }, tip: "High mag SMG - steady drag over longer spray, 2x works well" },
+  { key: "mp5", name: "MP5", category: "SMG", icon: "&#x26A1;", offsets: { general:2, redDot:4, scope2x:2, scope4x:-3, freeLook:0, sniperScope:-10 }, tip: "Balanced SMG - good for mid range drags with red dot" },
+  { key: "cg15", name: "CG15", category: "SMG", icon: "&#x26A1;", offsets: { general:2, redDot:4, scope2x:3, scope4x:-3, freeLook:0, sniperScope:-10 }, tip: "Charge SMG - fire in bursts and drag per burst for clean hits" },
+  // ARs
+  { key: "ak47", name: "AK47", category: "AR", icon: "&#x1F3AF;", offsets: { general:0, redDot:2, scope2x:5, scope4x:3, freeLook:0, sniperScope:-8 }, tip: "AK recoil lifts naturally - start drag from lower, recoil carries to head" },
+  { key: "m4a1", name: "M4A1", category: "AR", icon: "&#x1F3AF;", offsets: { general:0, redDot:0, scope2x:5, scope4x:5, freeLook:0, sniperScope:-8 }, tip: "Low recoil AR - deliberate smooth drag needed, recoil won't help much" },
+  { key: "scar", name: "SCAR", category: "AR", icon: "&#x1F3AF;", offsets: { general:0, redDot:0, scope2x:5, scope4x:5, freeLook:0, sniperScope:-8 }, tip: "Stable AR - consistent drag, great for learning drag headshots" },
+  { key: "famas", name: "FAMAS", category: "AR", icon: "&#x1F3AF;", offsets: { general:3, redDot:3, scope2x:3, scope4x:0, freeLook:0, sniperScope:-10 }, tip: "Burst AR - drag on first burst, each 3-shot burst should end on head" },
+  { key: "xm8", name: "XM8", category: "AR", icon: "&#x1F3AF;", offsets: { general:-2, redDot:0, scope2x:8, scope4x:6, freeLook:-2, sniperScope:-5 }, tip: "Long range AR - 2x and 4x scope drag at mid distance, stay accurate" },
+  { key: "an94", name: "AN94", category: "AR", icon: "&#x1F3AF;", offsets: { general:-2, redDot:0, scope2x:8, scope4x:8, freeLook:-2, sniperScope:-5 }, tip: "High precision AR - scope sensitivity boosted, minimal drag needed" },
+  { key: "groza", name: "Groza", category: "AR", icon: "&#x1F3AF;", offsets: { general:3, redDot:3, scope2x:5, scope4x:3, freeLook:0, sniperScope:-8 }, tip: "Fast AR - close-mid range, drag feels responsive with boosted general" },
+  { key: "m249", name: "M249", category: "AR", icon: "&#x1F3AF;", offsets: { general:-3, redDot:0, scope2x:5, scope4x:5, freeLook:-3, sniperScope:-5 }, tip: "LMG - sustained spray drag, keep crosshair at chest and ride slowly up" },
+  { key: "aug", name: "AUG", category: "AR", icon: "&#x1F3AF;", offsets: { general:-2, redDot:0, scope2x:5, scope4x:8, freeLook:-2, sniperScope:-5 }, tip: "Hybrid AR/Sniper - boost 4x scope for mid-long range drag precision" },
+  { key: "parafal", name: "PARAFAL", category: "AR", icon: "&#x1F3AF;", offsets: { general:0, redDot:2, scope2x:5, scope4x:5, freeLook:0, sniperScope:-6 }, tip: "Heavy AR - steady shots with drag, don't spray - 2-3 shots per drag" },
+  { key: "woodpecker", name: "Woodpecker", category: "AR", icon: "&#x1F3AF;", offsets: { general:-3, redDot:-2, scope2x:3, scope4x:8, freeLook:-3, sniperScope:3 }, tip: "DMR hybrid - 4x scope drag for mid range headshots, slow deliberate aim" },
+  { key: "m60", name: "M60", category: "AR", icon: "&#x1F3AF;", offsets: { general:-3, redDot:0, scope2x:5, scope4x:5, freeLook:-3, sniperScope:-5 }, tip: "LMG - long spray drag from belly to head, high mag means more chances" },
+  // Snipers
+  { key: "awm", name: "AWM", category: "Sniper", icon: "&#x1F3B3;", offsets: { general:-10, redDot:-8, scope2x:-15, scope4x:-10, freeLook:-8, sniperScope:5 }, tip: "Lower sensitivity = precise aim - don't rush, pre-aim head height before firing" },
+  { key: "kar98k", name: "Kar98k", category: "Sniper", icon: "&#x1F3B3;", offsets: { general:-10, redDot:-8, scope2x:-15, scope4x:-10, freeLook:-8, sniperScope:5 }, tip: "Bolt action - one shot per peek, sniper scope boost helps fine aim" },
+  { key: "m82b", name: "M82B", category: "Sniper", icon: "&#x1F3B3;", offsets: { general:-10, redDot:-8, scope2x:-15, scope4x:-10, freeLook:-8, sniperScope:8 }, tip: "Anti-armor sniper - highest sniper scope boost for wall/vehicle penetration shots" },
+  // DMR
+  { key: "svd", name: "SVD", category: "DMR", icon: "&#x1F52D;", offsets: { general:-5, redDot:-3, scope2x:-5, scope4x:8, freeLook:-5, sniperScope:3 }, tip: "Semi-auto marksman - 4x scope drag at mid-long range, tap fire for accuracy" },
+  { key: "sks", name: "SKS", category: "DMR", icon: "&#x1F52D;", offsets: { general:-5, redDot:-3, scope2x:-5, scope4x:8, freeLook:-5, sniperScope:3 }, tip: "Semi-auto DMR - boost 4x scope sensitivity for quick target acquisition" },
+  { key: "dragunov", name: "Dragunov", category: "DMR", icon: "&#x1F52D;", offsets: { general:-5, redDot:-3, scope2x:-3, scope4x:8, freeLook:-5, sniperScope:5 }, tip: "Precision marksman - balanced 4x and sniper scope, steady aim wins" },
+];
+
+const GAME_MODES = [
+  { key: "all", label: "All Modes", icon: "&#x1F30D;", desc: "Balanced for any mode" },
+  { key: "br", label: "Battle Royal", icon: "&#x1F5FA;&#xFE0F;", desc: "Long range, open map" },
+  { key: "cs", label: "Clash Squad", icon: "&#x2694;&#xFE0F;", desc: "Close range, fast fights" },
+  { key: "lone", label: "Lone Wolf", icon: "&#x1F985;", desc: "1v1 - close & tactical" },
+  { key: "craftland", label: "Craftland", icon: "&#x1F3D7;&#xFE0F;", desc: "Custom maps" },
+];
+
+const GAME_MODE_OFFSETS = {
+  all: { general:0, redDot:0, scope2x:0, scope4x:0, freeLook:0, sniperScope:0 },
+  br: { general:-2, redDot:-1, scope2x:2, scope4x:3, freeLook:-1, sniperScope:2 },
+  cs: { general:5, redDot:4, scope2x:-4, scope4x:-8, freeLook:3, sniperScope:-10 },
+  lone: { general:3, redDot:2, scope2x:0, scope4x:-3, freeLook:2, sniperScope:-5 },
+  craftland: { general:2, redDot:2, scope2x:0, scope4x:0, freeLook:2, sniperScope:0 },
+};
+
+const PLAY_STYLE_OFFSETS = {
+  aggressive: { general:8, redDot:6, scope2x:-4, scope4x:-8, freeLook:5, sniperScope:-6 },
+  balanced: { general:0, redDot:0, scope2x:0, scope4x:0, freeLook:0, sniperScope:0 },
+  smooth: { general:-5, redDot:-3, scope2x:-2, scope4x:2, freeLook:-3, sniperScope:4 },
+};
+
+const DPI_MODE_OPTIONS = [
+  { key: "low", label: "Low DPI", dp: "320dp", desc: "Budget / slow screen", icon: "&#x1F4C9;" },
+  { key: "default", label: "Default", dp: "Auto", desc: "Auto for your device", icon: "&#x1F3AF;" },
+  { key: "high", label: "High DPI", dp: "395-500dp", desc: "Pro / fast screen", icon: "&#x1F4C8;" },
+];
+
+// ==================== STATE ====================
+
+let state = {
+  model: "",
+  ram: "4",
+  year: "2022",
+  dpi: "",
+  dpiMode: "default",
+  playStyle: "balanced",
+  isGenerating: false,
+  results: null,
+  copied: false,
+  savingImage: false,
+  generalAdjust: 0,
+  reportPhase: null,
+  reportBias: 0,
+  weaponKey: null,
+  weaponCategory: "All",
+  recoilMode: false,
+  gameMode: "all",
+};
+
+// ==================== INIT ====================
+
+// Populate year dropdown
+const yearSelect = document.getElementById('yearSelect');
+const currentYear = new Date().getFullYear();
+for (let y = currentYear; y >= 2013; y--) {
+  const opt = document.createElement('option');
+  opt.value = String(y);
+  opt.textContent = String(y);
+  if (y === 2022) opt.selected = true;
+  yearSelect.appendChild(opt);
+}
+
+// ==================== LOGIC ====================
+
+function detectDevice(model) {
+  const m = model.toLowerCase();
+  const isIOS = m.includes("iphone") || m.includes("ipad") || m.includes("apple");
+  const isPC = PC_KEYWORDS.some(k => m.includes(k)) || m === "pc" || m.startsWith("pc ") || m.endsWith(" pc");
+
+  let tier = "mid";
+  if (isPC) tier = "high";
+  else if (highEndDevices.some(k => m.includes(k))) tier = "high";
+  else if (lowEndDevices.some(k => m.includes(k))) tier = "low";
+
+  return { isIOS, isPC, tier };
+}
+
+function getDeviceBoost(model) {
+  const m = model.toLowerCase();
+  for (const entry of DEVICE_BOOSTS) {
+    if (entry.keywords.some(k => m.includes(k))) return entry.boost;
+  }
+  return 0;
+}
+
+function calcRecommendedDpi(tier, yearMade, gbRam, isIOS, isPC) {
+  if (isIOS || isPC) return null;
+  const age = new Date().getFullYear() - yearMade;
+
+  if (tier === "low") {
+    if (gbRam <= 2) {
+      if (age >= 7) return 320;
+      if (age >= 4) return 340;
+      return 360;
+    } else {
+      if (age >= 5) return 340;
+      return 360;
+    }
+  }
+
+  if (tier === "mid") {
+    if (gbRam <= 4) {
+      return yearMade >= 2022 ? 393 : 360;
+    }
+    return yearMade >= 2020 ? 393 : 360;
+  }
+
+  if (gbRam >= 12) return 420;
+  return 393;
+}
+
+function calcHighDpi(tier, yearMade, gbRam) {
+  const yearBonus = Math.min((yearMade - 2015) * 3, 30);
+  const ramBonus = gbRam >= 12 ? 40 : gbRam >= 8 ? 30 : gbRam >= 6 ? 20 : gbRam >= 4 ? 10 : gbRam >= 3 ? 5 : 0;
+  const tierBonus = tier === "high" ? 10 : tier === "mid" ? 5 : 0;
+  return Math.min(500, Math.max(395, Math.round(420 + yearBonus + ramBonus + tierBonus)));
+}
+
+function generateSensitivityData(deviceModel, gbRam, yearMade, customDpi, bias, dpiMode, playStyle) {
+  const { isIOS, isPC, tier } = detectDevice(deviceModel);
+  const deviceBoost = getDeviceBoost(deviceModel);
+
+  // OB56: heuristic starting presets, not an official Garena calibration.
+  const dpiOverride = dpiMode === "high" ? calcHighDpi(tier, yearMade, gbRam)
+                    : dpiMode === "low" ? 320 : null;
+  const recommendedDpi = (isIOS || isPC) ? null : (dpiOverride ?? calcRecommendedDpi(tier, yearMade, gbRam, isIOS, isPC));
+  const dpi = (isIOS || isPC) ? null : (customDpi ?? recommendedDpi);
+  // Faster devices generally need less gain; avoid arbitrary model-name hashes.
+  const ramShift = gbRam >= 12 ? -4 : gbRam >= 8 ? -2 : gbRam <= 2 ? 4 : gbRam <= 4 ? 2 : 0;
+  const ageShift = Math.max(-2, Math.min(3, Math.round((2023 - yearMade) * 0.6)));
+  const tierBase = isPC ? 170 : isIOS ? 175 : tier === "high" ? 174 : tier === "low" ? 186 : 180;
+  const dpiShift = dpi == null ? 0 : Math.max(-5, Math.min(5, Math.round((393 - dpi) / 25)));
+  const base = tierBase + ramShift + ageShift + deviceBoost + dpiShift + (bias || 0);
+  const clamp = (v, min = 0, max = 200) => Math.min(max, Math.max(min, Math.round(v)));
+  const fireButtonSize = isIOS || isPC ? null : (tier === "low" ? 46 : tier === "high" ? 42 : 44) + "%";
+
+  const pso = PLAY_STYLE_OFFSETS[playStyle];
+
+  const androidTweaks = [
+    { step: "Settings - Language & Input (or General Management) - Keyboard - Pointer Speed - drag slider all the way to MAX", why: "Boosts touch tracking speed across the whole phone - your aim moves faster with the same swipe" },
+    { step: "Settings - Developer Options - Pointer Speed - set to MAX (far right)", why: "Stacks on top of the language pointer speed - double boost to touch response", optional: true },
+    { step: "Settings - Developer Options - Window Animation Scale - 0.5x", why: "Cuts UI animation time in half - phone feels twice as fast instantly", optional: true },
+    { step: "Settings - Developer Options - Transition Animation Scale - 0.5x", why: "App switching and game loading is faster - less time waiting, more time playing", optional: true },
+    { step: "Settings - Developer Options - Animator Duration Scale - 0.5x", why: "Removes the remaining system UI lag - everything snaps", optional: true },
+    { step: "Settings - Developer Options - Force GPU Rendering - ON", why: "Forces all apps to use the GPU for UI rendering - smoother frames and less CPU load", optional: true },
+    { step: "Settings - Developer Options - Background Process Limit - Standard Limit", why: "Stops Android from running too many hidden apps - more RAM available for Free Fire", optional: true },
+    { step: "Settings - Developer Options - Disable HW Overlays - ON", why: "Routes all rendering through the GPU - removes a layer of visual processing delay", optional: true },
+    { step: "Settings - Display - Screen Refresh Rate - set to highest available (90Hz, 120Hz, or 144Hz)", why: "Higher refresh rate = more frames per second displayed - your touch input is registered faster", optional: true },
+    { step: "Settings - Battery - Power Saving Mode - OFF before gaming", why: "Power saving cuts CPU speed by up to 30% - kills FPS and makes sensitivity feel sluggish" },
+    { step: "Settings - Notifications - Do Not Disturb - ON during games", why: "Notification banners cause micro-freezes and pop up mid-fight - block them all" },
+    { step: "Settings - Apps - Free Fire - Storage - Clear Cache before each session", why: "Removes junk leftover files that slow down game loading and cause memory stutters" },
+    { step: "Settings - Wi-Fi - switch to 5GHz band if your router supports it - or use mobile data if Wi-Fi is unstable", why: "5GHz has less interference than 2.4GHz - lower ping means your shots register faster on the server" },
+    { step: "Settings - Sound - Vibration & Haptics - OFF during gaming", why: "Vibration motor drains battery and can physically shake your aim at the moment of a shot" },
+    { step: "Close ALL background apps before launching Free Fire", why: "Frees RAM completely so the game gets full resources - no stutter, no lag spikes" },
+    { step: "Keep phone cool - don't play while charging if device gets hot", why: "Android auto-throttles CPU and GPU when temperature rises - you lose FPS and aim response mid-match" },
+  ];
+
+  const iosTweaks = [
+    { step: "Settings - General - Background App Refresh - OFF", why: "Stops all other apps draining CPU and RAM while you're in the game" },
+    { step: "Settings - Battery - Low Power Mode - OFF before gaming", why: "Low Power Mode limits CPU and GPU speed - causes lag and makes sensitivity feel slow" },
+    { step: "Settings - Accessibility - Touch - Haptic Touch - Speed - Fast", why: "Makes touch response feel instant - critical for drag shots and quick aim" },
+    { step: "Settings - Accessibility - Touch - 3D Touch Sensitivity - Light (if available)", why: "Lighter touch threshold means faster fire button activation", optional: true },
+    { step: "Settings - Accessibility - Motion - Reduce Motion - ON", why: "Less system animation overhead - more processing power goes to the game" },
+    { step: "Settings - Privacy & Security - Location Services - Free Fire - Never", why: "GPS running in background causes frame drops and drains battery mid-match" },
+    { step: "Settings - Notifications - Free Fire - Allow Notifications - OFF", why: "Notification banners cause micro-freezes and pop up right in the middle of fights" },
+    { step: "Settings - General - AirDrop - Receiving Off", why: "AirDrop keeps Bluetooth and Wi-Fi scanning active - turns off one source of background lag" },
+    { step: "Settings - iCloud - iCloud Drive - OFF while gaming", why: "iCloud syncing in the background can spike lag and steal bandwidth mid-match", optional: true },
+    { step: "Settings - Siri & Search - Suggestions in App - OFF", why: "Stops Siri from indexing app activity in the background - frees CPU during game" },
+    { step: "Settings - Screen Time - Turn Off Screen Time (if enabled)", why: "Screen Time monitoring adds constant background CPU usage - disabling it removes overhead", optional: true },
+    { step: "Swipe up (or double-press Home) and close ALL apps before launching Free Fire", why: "Frees maximum RAM so iOS gives the game full priority - no stutters or lag spikes" },
+    { step: "Avoid playing while charging - remove case if phone heats up", why: "iPhone throttles CPU automatically when temperature rises - you lose FPS and aim response mid-match" },
+  ];
+
+  const pcTweaks = [
+    { step: "In Free Fire emulator settings - Game - Sensitivity - set the values from this config exactly", why: "Emulators don't use Android DPI - you apply sensitivity directly inside the game" },
+    { step: "Emulator Settings - Display - Resolution - set to 1280x720 or higher", why: "Higher resolution gives the game more precise hit registration - lower res can misregister headshots" },
+    { step: "Emulator Settings - Performance - CPU & RAM - Highest (or 4 cores / 4GB RAM allocated)", why: "More resources allocated to the emulator = stable FPS which makes sensitivity feel consistent" },
+    { step: "Emulator Settings - Display - FPS - 60 FPS", why: "60 FPS is the sweet spot - below 60 makes sensitivity feel sluggish and inconsistent" },
+    { step: "In-game Free Fire - Settings - Controls - map your aim to right analog / right stick zone", why: "Right side aim mapping is more natural and gives faster drag movement than center placement" },
+    { step: "Disable VSync in emulator graphics settings if available", why: "VSync adds input lag - disabling it makes your aim register faster on screen" },
+    { step: "Close all other programs before launching emulator", why: "Emulators are heavy - other programs steal CPU and RAM, causing FPS drops that make sensitivity feel wrong" },
+    { step: "Emulator - Settings - Network - DNS - set to 8.8.8.8 (Google DNS)", why: "Lower ping = shots register faster on the server - important for headshots that depend on perfect timing" },
+  ];
+
+  const highDrills = [
+    { name: "Snap Drag - Short Range", steps: ["Go to Training Mode - Bot practice", "Stand 3-5 metres from a stationary bot", "Aim your crosshair at the bot's WAIST", "Press fire and snap your finger upward ~1.5 cm in one fast motion", "High sensitivity = small quick movement lands on the head", "You should see a red headshot number - if yellow, drag slightly faster"], reps: "20 reps, rest 10 seconds, repeat 3 sets", where: "Training Mode - Shooting Range - Bot" },
+    { name: "Mid Range Controlled Drag", steps: ["Stand 10-15 metres from a bot", "Aim at the bot's CHEST", "Fire 2 shots while dragging smoothly upward ~2 cm", "The drag should take about 0.3 seconds - not too fast, not slow", "Goal: first shot body, second shot red headshot", "If both are yellow, speed up your drag slightly"], reps: "15 reps per session", where: "Training Mode - Open Field" },
+    { name: "Moving Target Drag", steps: ["Fight a moving bot or play Clash Squad", "Track the enemy's chest as they move", "The moment you press fire, drag upward while tracking", "Your high sensitivity means the crosshair reaches the head fast", "Don't aim at the head directly - let the drag carry it there"], reps: "10 reps per session - quality over quantity", where: "Clash Squad - Bot match" },
+  ];
+
+  const lowDrills = [
+    { name: "Slow Precision Drag - Short Range", steps: ["Go to Training Mode - Bot practice", "Stand 3-5 metres from a stationary bot", "Aim at the bot's STOMACH (lower than mid-range users)", "Fire one shot and drag your finger upward ~3 cm slowly", "Low-end sensitivity needs a WIDER finger movement than high-end", "Red number = perfect. Yellow = drag slightly further up"], reps: "20 reps, 3 sets - master this before moving on", where: "Training Mode - Shooting Range - Bot" },
+    { name: "2-Shot Burst Drag", steps: ["Aim at chest level, 5 metres away", "Fire exactly 2 shots while dragging upward", "Don't spray - control each shot with the drag", "Pause and re-aim between each burst - build muscle memory", "Goal: second shot is red every time"], reps: "15 reps per session", where: "Training Mode - Open Field" },
+    { name: "Stationary Master Drill", steps: ["Only use stationary bots - don't rush moving targets yet", "Practice 30 slow drag attempts every day for 3 days", "After day 3, increase to moving targets", "Low-end devices need consistent practice more than speed", "Your muscle memory must lock the drag distance for YOUR phone"], reps: "30 reps daily for 3 days before ranked play", where: "Training Mode only - no ranked until consistent" },
+  ];
+
+  const midDrills = [
+    { name: "Standard Drag - Short Range", steps: ["Go to Training Mode - Bot practice", "Stand 3-5 metres from a stationary bot", "Aim crosshair at the bot's BELLY/CHEST", "Press fire and drag your finger upward ~2 cm in a smooth motion", "Mid-range sensitivity needs a moderate drag - not snappy, not slow", "Red number = on target. Yellow = drag a little higher or faster"], reps: "20 reps, 3 sets", where: "Training Mode - Shooting Range - Bot" },
+    { name: "Burst Drag Control", steps: ["Aim at chest, 8-12 metres away", "Fire 2-3 shots while dragging upward steadily", "Re-aim and repeat - don't spray, control the burst", "After 5 days of this drill your drag distance becomes automatic", "Goal: at least 2 out of 3 shots = red headshot"], reps: "15 reps per session", where: "Training Mode - Open Field" },
+    { name: "Crouch Drag Drill", steps: ["Enemy crouching? This drill trains that specific scenario", "Set a bot to crouch position (or crouch yourself and aim at bot)", "Aim BELOW the crouching bot's head (chest level when crouched)", "Fire and drag upward - shorter distance needed than standing target", "This is a common situation in ranked - master it separately"], reps: "10 reps per session", where: "Training Mode - practice both standing and crouching scenarios" },
+  ];
+
+  return {
+    isIOS, isPC, tier,
+    deviceInfo: {
+      model: deviceModel || (isPC ? "PC / Emulator" : "Unknown Device"),
+      system: isPC ? "PC / Emulator" : isIOS ? "iOS" : "Android",
+      dpi, recommendedDpi, fireButtonSize,
+    },
+    sensitivity: {
+      general: clamp(base + pso.general),
+      redDot: clamp(base - 8 + pso.redDot),
+      scope2x: clamp(base - 20 + pso.scope2x),
+      scope4x: clamp(base - 35 + pso.scope4x),
+      freeLook: clamp(base - 45 + pso.freeLook),
+      sniperScope: clamp(base - 80 + pso.sniperScope),
+    },
+    graphics: {
+      fps: tier === "low" ? "Max (60)" : "High",
+      graphics: "Smooth",
+      highRes: tier === "low" ? "Off" : "High",
+      shadow: "Off",
+    },
+    tweaks: isPC ? pcTweaks : isIOS ? iosTweaks : androidTweaks,
+    drills: tier === "high" ? highDrills : tier === "low" ? lowDrills : midDrills,
+  };
+}
+
+// ==================== UI HELPERS ====================
+
+function setDpiMode(mode) {
+  state.dpiMode = mode;
+  document.querySelectorAll('.dpi-mode-btn').forEach(btn => {
+    const isActive = btn.dataset.dpi === mode;
+    btn.className = isActive
+      ? 'dpi-mode-btn flex flex-col items-center gap-1 p-3 rounded-xl border text-center transition-all bg-purple-900/40 border-purple-500/70 text-white'
+      : 'dpi-mode-btn flex flex-col items-center gap-1 p-3 rounded-xl border text-center transition-all bg-black/40 border-gray-800 text-gray-400 hover:border-purple-700/50 hover:text-gray-200';
+  });
+}
+
+function setPlayStyle(style) {
+  state.playStyle = style;
+  document.querySelectorAll('.play-style-btn').forEach(btn => {
+    const isActive = btn.dataset.style === style;
+    if (isActive) {
+      btn.className = style === 'aggressive'
+        ? 'play-style-btn flex flex-col items-center gap-1 p-3 rounded-xl border text-center transition-all bg-red-950/40 border-red-600/60 text-white'
+        : style === 'smooth'
+        ? 'play-style-btn flex flex-col items-center gap-1 p-3 rounded-xl border text-center transition-all bg-green-950/40 border-green-600/60 text-white'
+        : 'play-style-btn flex flex-col items-center gap-1 p-3 rounded-xl border text-center transition-all bg-blue-950/40 border-blue-600/60 text-white';
+    } else {
+      btn.className = 'play-style-btn flex flex-col items-center gap-1 p-3 rounded-xl border text-center transition-all bg-black/40 border-gray-800 text-gray-400 hover:border-gray-600 hover:text-gray-200';
+    }
+  });
+}
+
+function getSensitivityValue(base, field) {
+  const activeWeapon = state.weaponKey ? WEAPON_PRESETS.find(w => w.key === state.weaponKey) : null;
+  const afterWeapon = activeWeapon ? Math.min(195, Math.max(130, base + activeWeapon.offsets[field])) : base;
+
+  const recoilOffsets = state.results.tier === "low" ? { general:-10, redDot:-8, scope2x:-5, scope4x:-3, freeLook:-5, sniperScope:0 }
+    : state.results.tier === "mid" ? { general:-7, redDot:-5, scope2x:-4, scope4x:-2, freeLook:-3, sniperScope:0 }
+    : { general:-5, redDot:-3, scope2x:-2, scope4x:-1, freeLook:-2, sniperScope:0 };
+  const afterRecoil = state.recoilMode ? Math.min(195, Math.max(130, afterWeapon + recoilOffsets[field])) : afterWeapon;
+
+  const modeOffset = GAME_MODE_OFFSETS[state.gameMode][field];
+  const afterMode = Math.min(195, Math.max(130, afterRecoil + modeOffset));
+
+  const val = Math.min(195, Math.max(130, afterMode + state.generalAdjust));
+  return { val, changed: val !== base, weaponChanged: activeWeapon && afterWeapon !== base, recoilChanged: state.recoilMode && afterRecoil !== afterWeapon };
+}
+
+
+// ==================== GENERATE & RENDER ====================
+
+function generateSensitivity() {
+  const model = document.getElementById('modelInput').value.trim();
+  if (!model) return;
+
+  state.model = model;
+  state.ram = document.getElementById('ramSelect').value;
+  state.year = document.getElementById('yearSelect').value;
+  state.dpi = document.getElementById('dpiInput').value;
+  state.isGenerating = true;
+  state.results = null;
+  state.generalAdjust = 0;
+  state.reportPhase = null;
+  state.reportBias = 0;
+  state.weaponKey = null;
+  state.weaponCategory = "All";
+  state.recoilMode = false;
+  state.gameMode = "all";
+
+  // Update button
+  const btn = document.getElementById('generateBtn');
+  const btnText = document.getElementById('generateBtnText');
+  btn.disabled = true;
+  btnText.innerHTML = '<svg class="animate-spin w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> Generating Matrix...';
+
+  setTimeout(() => {
+    const parsedDpi = state.dpi ? parseInt(state.dpi) : undefined;
+    state.results = generateSensitivityData(state.model, parseInt(state.ram), parseInt(state.year), parsedDpi, state.reportBias, state.dpiMode, state.playStyle);
+    state.isGenerating = false;
+    btn.disabled = false;
+    btnText.textContent = 'Generate Sensitivity';
+    renderResults();
+  }, 900);
+}
+
+function renderResults() {
+  const container = document.getElementById('resultsContainer');
+  const content = document.getElementById('resultsContent');
+  container.classList.remove('hidden');
+  container.classList.add('animate-fade-in');
+
+  const r = state.results;
+  const activeWeapon = state.weaponKey ? WEAPON_PRESETS.find(w => w.key === state.weaponKey) : null;
+
+  // Device Info Section
+  let dpiBanner = '';
+  if (r.deviceInfo.recommendedDpi) {
+    dpiBanner = `
+      <div class="animate-fade-in bg-[#ff2222]/10 border border-[#ff2222]/40 rounded-xl p-4 space-y-2">
+        <div class="flex items-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ff2222" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+          <p class="text-sm font-bold font-mono text-white uppercase tracking-widest">Required DPI - set this first</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="text-4xl font-black font-mono text-[#ff2222] glow-red">${r.deviceInfo.recommendedDpi}</span>
+          <div class="text-xs font-mono text-gray-300 leading-relaxed">
+            <p class="text-yellow-300 font-bold mb-0.5">&#x26A0;&#xFE0F; Set this BEFORE applying the sensitivity numbers</p>
+            <p>Settings &#x2192; Developer Options &#x2192; <span class="text-white font-bold">Minimum Width</span> &#x2192; type <span class="text-[#ff2222] font-bold">${r.deviceInfo.recommendedDpi}</span> &#x2192; Reboot</p>
+          </div>
+        </div>
+        <p class="text-[10px] text-gray-500 font-mono">These numbers are calibrated for ${r.deviceInfo.recommendedDpi}dp. Wrong DPI = wrong headshot range. Your phone + RAM + year picked this specific value.</p>
+      </div>`;
+  }
+
+  let pcNote = '';
+  if (r.isPC) {
+    pcNote = `
+      <div class="animate-fade-in bg-blue-950/30 border border-blue-700/40 rounded-xl p-4 space-y-1.5">
+        <div class="flex items-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          <p class="text-sm font-bold font-mono text-blue-300 uppercase tracking-widest">PC / Emulator Detected</p>
+        </div>
+        <p class="text-xs font-mono text-gray-300">No DPI change needed - apply these sensitivity values directly in <span class="text-white font-bold">Free Fire &#x2192; Settings &#x2192; Sensitivity</span></p>
+        <p class="text-[10px] text-gray-500 font-mono">Values are tuned for mouse precision control - lower than mobile because emulator aim is more accurate per pixel</p>
+      </div>`;
+  }
+
+  // Sensitivity Cards
+  const sensItems = [
+    { label: "General", field: "general" },
+    { label: "Red Dot", field: "redDot" },
+    { label: "2x Scope", field: "scope2x" },
+    { label: "4x Scope", field: "scope4x" },
+    { label: "Free Look", field: "freeLook" },
+    { label: "Sniper Scope", field: "sniperScope" },
+  ];
+
+  const sensCards = sensItems.map((item, idx) => {
+    const { val, weaponChanged, recoilChanged } = getSensitivityValue(r.sensitivity[item.field], item.field);
+    const base = r.sensitivity[item.field];
+    const bgClass = recoilChanged ? 'bg-orange-950/20 border-orange-700/40' : weaponChanged ? 'bg-[#ff2222]/5 border-[#ff2222]/30' : 'bg-black/60 border-purple-900/30';
+    const textClass = recoilChanged ? 'text-orange-400' : 'text-[#ff2222]';
+    return `
+      <div class="border p-4 rounded-xl text-center transition-all ${bgClass}">
+        <span class="text-gray-400 text-xs font-mono uppercase tracking-wider block mb-1">${item.label}</span>
+        ${val !== base ? `<span class="text-gray-600 text-xs font-mono line-through block">${base}</span>` : ''}
+        <span class="text-3xl font-black font-mono glow-red ${textClass}">${val}</span>
+      </div>`;
+  }).join('');
+
+  // Game Mode Selector
+  const modeButtons = GAME_MODES.map(mode => {
+    const isActive = state.gameMode === mode.key;
+    return `
+      <button onclick="setGameMode('${mode.key}')"
+        class="flex flex-col items-center gap-1 px-1 py-2 rounded-xl border text-center transition-all ${isActive ? 'bg-purple-700/30 border-purple-500 text-white' : 'bg-black/40 border-gray-800 text-gray-500 hover:border-purple-800 hover:text-gray-300'}">
+        <span class="text-lg leading-none">${mode.icon}</span>
+        <span class="text-[10px] font-mono font-bold leading-tight">${mode.label}</span>
+      </button>`;
+  }).join('');
+
+  // Weapon Categories
+  const catButtons = WEAPON_CATEGORIES.map(cat => {
+    const isActive = state.weaponCategory === cat;
+    return `
+      <button onclick="setWeaponCategory('${cat}')"
+        class="px-3 py-1 rounded-lg font-mono text-xs font-bold transition-all border ${isActive ? 'bg-purple-600 border-purple-400 text-white' : 'bg-black/40 border-gray-800 text-gray-400 hover:border-purple-700/60 hover:text-gray-200'}">
+        ${cat}
+      </button>`;
+  }).join('');
+
+  // Weapon Grid
+  let weaponGrid = '';
+  if (state.weaponCategory !== "All") {
+    const filtered = WEAPON_PRESETS.filter(w => w.category === state.weaponCategory);
+    weaponGrid = `
+      <div class="animate-fade-in grid grid-cols-2 sm:grid-cols-3 gap-2">
+        ${filtered.map(w => {
+          const isActive = state.weaponKey === w.key;
+          return `
+            <button onclick="setWeaponKey('${w.key}')"
+              class="flex items-center gap-2 px-3 py-2 rounded-xl border text-left text-sm font-mono transition-all ${isActive ? 'bg-[#ff2222]/15 border-[#ff2222]/60 text-white' : 'bg-black/40 border-gray-800 text-gray-300 hover:border-purple-700/50 hover:text-white'}">
+              <span class="text-base shrink-0">${w.icon}</span>
+              <span class="text-xs font-bold truncate">${w.name}</span>
+            </button>`;
+        }).join('')}
+      </div>`;
+  }
+
+  // Active weapon tip
+  let weaponTip = '';
+  if (activeWeapon) {
+    weaponTip = `
+      <div class="animate-fade-in flex items-start gap-2 px-3 py-2 bg-[#ff2222]/8 border border-[#ff2222]/20 rounded-xl">
+        <span class="text-lg shrink-0">${activeWeapon.icon}</span>
+        <div>
+          <p class="text-[#ff8888] font-bold text-xs font-mono">${activeWeapon.name} Tip</p>
+          <p class="text-gray-400 text-xs font-mono">${activeWeapon.tip}</p>
+        </div>
+      </div>`;
+  }
+
+  // Recoil mode
+  const recoilBtnClass = state.recoilMode
+    ? 'bg-orange-950/40 border-orange-600/60 text-orange-300'
+    : 'bg-black/40 border-gray-800 text-gray-400 hover:border-orange-700/40 hover:text-gray-200';
+  const recoilTips = state.recoilMode ? `
+    <div class="animate-fade-in grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono">
+      ${[
+        { icon: "&#x1F52B;", tip: "Fire in bursts of 2-3 shots - don't hold the trigger through a full mag" },
+        { icon: "&#x1F447;", tip: "After your drag upward, let your finger naturally drift down - this counters upward recoil" },
+        { icon: "&#x1F4CF;", tip: "Stay 5-8 metres away - recoil at long range is much harder to control" },
+        { icon: "&#x1F9D8;", tip: r.tier === "low" ? "3GB device: game may stutter mid-spray - use single shots or 2-shot bursts" : "Lower sensitivity gives you more control over each shot" },
+      ].map((t, i) => `
+        <div class="flex gap-2 p-2 bg-orange-950/20 border border-orange-900/30 rounded-lg">
+          <span class="shrink-0">${t.icon}</span>
+          <span class="text-gray-300">${t.tip}</span>
+        </div>
+      `).join('')}
+    </div>` : '';
+
+  // Fine-tune adjustment indicator
+  const adjustIndicator = state.generalAdjust !== 0 ? `
+    <div class="animate-fade-in text-center text-xs font-mono py-2 px-4 rounded-xl border ${state.generalAdjust > 0 ? 'bg-yellow-950/20 border-yellow-800/40 text-yellow-300' : 'bg-red-950/20 border-red-800/40 text-red-300'}">
+      Fine-tune active: <span class="font-bold">${state.generalAdjust > 0 ? '+' : ''}${state.generalAdjust}</span> applied to all numbers above &#x2191;
+    </div>` : '';
+
+  // How to Drag Headshot
+  const dragSteps = [
+    { step: "1", color: "text-red-400", bg: "bg-red-950/20 border-red-900/30", title: "Aim at the CHEST first", desc: "Do not aim at the head. Point your crosshair at the enemy's chest or belly before pressing fire." },
+    { step: "2", color: "text-orange-400", bg: "bg-orange-950/20 border-orange-900/30", title: "Press fire AND drag up at the same time", desc: "The moment your finger hits the fire button, your OTHER finger swipes upward fast. Both at the same time - one button, one drag." },
+    { step: "3", color: "text-yellow-400", bg: "bg-yellow-950/20 border-yellow-900/30", title: "Swipe distance = about 1-2 cm upward", desc: "Don't swipe too far. Just a short fast flick upward. Your sensitivity is already tuned to carry that small drag to head level." },
+    { step: "4", color: "text-green-400", bg: "bg-green-950/20 border-green-900/30", title: "Release fire immediately after drag", desc: "Don't hold fire. Tap + drag + release. One clean motion. This is the drag headshot - not holding and spraying." },
+    { step: "5", color: "text-purple-400", bg: "bg-purple-950/20 border-purple-900/30", title: "Practice in Training Mode 20x before ranked", desc: "Go to Training - Bot Practice. Do this move 20 times. Your fingers need to memorize the distance. After that, ranked will feel easy." },
+  ];
+
+  // Practice Drills
+  const drillsHtml = r.drills.map((drill, idx) => `
+    <div class="animate-fade-in bg-black/50 border border-[#ff2222]/20 rounded-2xl overflow-hidden" style="animation-delay: ${0.5 + idx * 0.12}s">
+      <div class="flex items-center gap-3 px-4 py-3 bg-[#ff2222]/5 border-b border-[#ff2222]/10">
+        <span class="text-[#ff2222] font-black font-mono text-lg">${String(idx + 1).padStart(2, '0')}</span>
+        <div>
+          <p class="text-white font-bold text-sm">${drill.name}</p>
+          <p class="text-gray-500 text-xs font-mono">${drill.where}</p>
+        </div>
+      </div>
+      <div class="p-4 space-y-3">
+        <ol class="space-y-2">
+          ${drill.steps.map((step, si) => `
+            <li class="flex gap-2 text-sm text-gray-300 font-mono">
+              <span class="text-[#ff2222]/60 shrink-0">${si + 1}.</span>
+              <span>${step}</span>
+            </li>
+          `).join('')}
+        </ol>
+        <div class="flex items-center gap-2 pt-2 border-t border-gray-800">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+          <span class="text-purple-300 text-xs font-mono">${drill.reps}</span>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  // System Tweaks
+  const tweaksHtml = r.tweaks.map((tweak, idx) => `
+    <div class="animate-slide-in-left flex gap-3 rounded-xl p-4 border ${tweak.optional ? 'bg-black/30 border-yellow-900/20' : 'bg-black/40 border-purple-900/20'}" style="animation-delay: ${0.6 + idx * 0.06}s">
+      <span class="font-black font-mono text-sm mt-0.5 shrink-0 ${tweak.optional ? 'text-yellow-600' : 'text-purple-500'}">${String(idx + 1).padStart(2, '0')}</span>
+      <div class="space-y-1 flex-1">
+        <div class="flex flex-wrap items-start gap-2">
+          <p class="text-white text-sm font-mono leading-snug">${tweak.step.replace(/-/g, '&#x2192;')}</p>
+          ${tweak.optional ? '<span class="shrink-0 text-[10px] px-1.5 py-0.5 rounded bg-yellow-900/30 border border-yellow-700/30 text-yellow-500 font-mono uppercase tracking-wider">skip if not available</span>' : ''}
+        </div>
+        <p class="text-gray-500 text-xs leading-snug">${tweak.why}</p>
+      </div>
+    </div>
+  `).join('');
+
+  // Report Section
+  let reportHtml = '';
+  if (state.reportPhase === null) {
+    reportHtml = `
+      <div class="flex items-center justify-between bg-black/40 border border-gray-800 rounded-xl p-4">
+        <p class="text-gray-400 text-sm font-mono">Sensitivity not working for your device?</p>
+        <button onclick="setReportPhase('asking')" class="px-4 py-2 rounded-lg bg-[#ff2222]/10 border border-[#ff2222]/40 text-[#ff8888] font-mono font-bold text-sm hover:bg-[#ff2222]/20 hover:border-[#ff2222]/60 transition-all">Not Working</button>
+      </div>`;
+  } else if (state.reportPhase === 'asking') {
+    reportHtml = `
+      <div class="animate-fade-in space-y-3">
+        <p class="text-white font-mono font-bold text-sm px-1">What's happening when you drag?</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button onclick="handleRecalibrate('under')" class="flex flex-col gap-1.5 p-4 rounded-xl bg-yellow-950/30 border border-yellow-700/40 hover:border-yellow-500/60 hover:bg-yellow-950/50 text-left transition-all">
+            <span class="text-2xl">&#x1F7E1;</span>
+            <span class="text-yellow-300 font-bold font-mono text-sm">Not touching the head</span>
+            <span class="text-gray-400 text-xs font-mono">Shots landing on body - drag not reaching the head</span>
+          </button>
+          <button onclick="handleRecalibrate('over')" class="flex flex-col gap-1.5 p-4 rounded-xl bg-red-950/30 border border-red-700/40 hover:border-red-500/60 hover:bg-red-950/50 text-left transition-all">
+            <span class="text-2xl">&#x1F534;</span>
+            <span class="text-red-400 font-bold font-mono text-sm">Above the head</span>
+            <span class="text-gray-400 text-xs font-mono">Drag flies past the head - sensitivity too high</span>
+          </button>
+        </div>
+        <button onclick="setReportPhase(null)" class="text-xs text-gray-600 font-mono hover:text-gray-400 transition-colors">Cancel</button>
+      </div>`;
+  } else if (state.reportPhase === 'recalibrating') {
+    reportHtml = `
+      <div class="animate-fade-in flex items-center gap-3 p-4 bg-black/40 border border-purple-900/40 rounded-xl">
+        <svg class="animate-spin w-5 h-5 text-purple-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+        <span class="text-purple-300 font-mono text-sm">Recalibrating sensitivity for your device...</span>
+      </div>`;
+  } else if (state.reportPhase === 'done') {
+    reportHtml = `
+      <div class="animate-fade-in space-y-3">
+        <div class="flex items-center gap-3 p-4 bg-green-950/30 border border-green-700/40 rounded-xl">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0"><path d="M20 6 9 17l-5-5"/></svg>
+          <div>
+            <p class="text-green-400 font-bold font-mono text-sm">Recalibrated!</p>
+            <p class="text-gray-400 text-xs font-mono">New sensitivity applied above - do 10 drags in Training Mode to test</p>
+          </div>
+        </div>
+        <div class="flex gap-2">
+          <button onclick="setReportPhase('asking')" class="text-xs text-gray-500 font-mono hover:text-gray-300 transition-colors border border-gray-800 rounded-lg px-3 py-1.5">Still not right? Report again</button>
+        </div>
+      </div>`;
+  }
+
+  // Build full HTML
+  content.innerHTML = `
+    <!-- Device Info -->
+    <section class="animate-fade-in space-y-4 stagger-1">
+      <h3 class="text-lg font-bold flex items-center gap-2 text-purple-400 uppercase tracking-widest border-b border-purple-900/50 pb-2">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
+        Device Information
+      </h3>
+      <div class="grid grid-cols-2 gap-4 font-mono text-sm">
+        <div><span class="text-gray-500 block mb-1">Model</span><span class="text-white">${r.deviceInfo.model}</span></div>
+        <div><span class="text-gray-500 block mb-1">System</span><span class="text-white">${r.deviceInfo.system}</span></div>
+        ${r.deviceInfo.fireButtonSize ? `<div><span class="text-gray-500 block mb-1">Fire Button Size</span><span class="text-white">${r.deviceInfo.fireButtonSize}</span></div>` : ''}
+      </div>
+      ${dpiBanner}
+      ${pcNote}
+      <div class="flex flex-col gap-2">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-900/30 border border-purple-700/40 text-xs font-mono text-purple-300 w-fit">
+          <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          ${r.tier === "high" ? "High-End Device - Max Performance Profile" : r.tier === "low" ? "Entry-Level Device - Optimized Smooth Profile" : "Mid-Range Device - Balanced Performance Profile"}
+        </div>
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#ff2222]/10 border border-[#ff2222]/20 text-xs font-mono text-[#ff8888] w-fit">
+          <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6.5 6.5 11 11"/><path d="m21 21-1-1"/><path d="m3 3 1 1"/><path d="m18 22 4-4"/><path d="m2 6 4-4"/><path d="m3 10 7-7"/><path d="m14 21 7-7"/></svg>
+          ${r.tier === "high" ? "Drag technique: ~1.5 cm snap - fast wrist flick" : r.tier === "low" ? "Drag technique: ~3 cm wide swipe - slow & steady" : "Drag technique: ~2 cm smooth drag - moderate pace"} &#xB7; Practice drills included below
+        </div>
+      </div>
+    </section>
+
+    <!-- Sensitivity -->
+    <section class="animate-fade-in space-y-4 stagger-2">
+      <h3 class="text-lg font-bold flex items-center gap-2 text-purple-400 uppercase tracking-widest border-b border-purple-900/50 pb-2">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+        Sensitivity Settings (0-200)
+      </h3>
+
+      <!-- Game Mode -->
+      <div class="space-y-2">
+        <p class="text-xs text-gray-500 font-mono uppercase tracking-widest">Where do you mostly play?</p>
+        <div class="grid grid-cols-5 gap-1.5">${modeButtons}</div>
+        ${state.gameMode !== "all" ? `<p class="text-xs font-mono text-purple-400 text-center">${GAME_MODES.find(m => m.key === state.gameMode)?.desc} - numbers adjusted &#x2193;</p>` : ''}
+      </div>
+
+      <!-- Weapons -->
+      <div class="space-y-3">
+        <p class="text-xs text-gray-500 font-mono">Choose your weapon to tune sensitivity for it specifically:</p>
+        <div class="flex gap-1.5 flex-wrap">${catButtons}</div>
+        ${weaponGrid}
+        ${weaponTip}
+      </div>
+
+      <!-- Recoil Toggle -->
+      <button onclick="toggleRecoil()" class="w-full flex items-center justify-between px-4 py-3 rounded-xl border transition-all ${recoilBtnClass}">
+        <div class="flex items-center gap-2">
+          ${state.recoilMode
+            ? '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-orange-400"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>'
+            : '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>'}
+          <span class="font-mono font-bold text-sm">No Recoil Mode</span>
+          ${state.recoilMode ? '<span class="text-xs font-mono bg-orange-600/30 px-2 py-0.5 rounded-full text-orange-300">ON</span>' : ''}
+        </div>
+        <span class="text-xs font-mono text-gray-500">${state.recoilMode ? 'Tap to turn off' : 'Gun spraying up? Tap to counter recoil'}</span>
+      </button>
+      ${recoilTips}
+
+      <!-- Sensitivity Cards -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">${sensCards}</div>
+    </section>
+
+    <!-- Fine-Tune -->
+    <section class="animate-fade-in space-y-3 stagger-3">
+      <h3 class="text-lg font-bold flex items-center gap-2 text-purple-400 uppercase tracking-widest border-b border-purple-900/50 pb-2">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+        Shots Not Red? Adjust Here
+      </h3>
+      <p class="text-xs text-gray-400 font-mono leading-relaxed">Numbers update <span class="text-white font-bold">live above</span> - go into Training Mode, try 5-10 drags, then tap based on what you see:</p>
+      <div class="grid grid-cols-2 gap-3 text-xs font-mono">
+        <button onclick="adjustGeneral(5)" class="btn-active bg-yellow-950/30 border border-yellow-600/50 rounded-xl p-3 text-left hover:border-yellow-400/70 transition-all">
+          <p class="text-yellow-300 font-bold mb-1">&#x1F7E1; Shots still yellow?</p>
+          <p class="text-gray-400">Drag not reaching head - tap to push <span class="text-white font-bold">+5</span> higher</p>
+        </button>
+        <button onclick="adjustGeneral(-3)" class="btn-active bg-red-950/30 border border-red-800/50 rounded-xl p-3 text-left hover:border-red-500/70 transition-all">
+          <p class="text-red-300 font-bold mb-1">&#x1F534; Shooting above head?</p>
+          <p class="text-gray-400">Drag overshooting - tap to drop <span class="text-white font-bold">-3</span> lower</p>
+        </button>
+      </div>
+      <div class="flex items-center gap-2 flex-wrap justify-center">
+        ${[-5, -3, -1].map(v => `<button onclick="adjustGeneral(${v})" class="px-4 py-2 rounded-lg bg-black border border-gray-700 text-gray-300 font-mono font-bold text-sm hover:bg-red-950/20 hover:border-red-700/50 transition-all">${v}</button>`).join('')}
+        <button onclick="resetAdjust()" class="px-4 py-2 rounded-lg bg-black border border-gray-700 text-gray-500 font-mono text-sm hover:bg-gray-900 transition-all">Reset</button>
+        ${[1, 3, 5].map(v => `<button onclick="adjustGeneral(${v})" class="px-4 py-2 rounded-lg bg-black border border-gray-700 text-gray-300 font-mono font-bold text-sm hover:bg-yellow-950/20 hover:border-yellow-700/50 transition-all">+${v}</button>`).join('')}
+      </div>
+      ${adjustIndicator}
+    </section>
+
+    <!-- How to Drag Headshot -->
+    <section class="animate-fade-in space-y-4 stagger-4">
+      <h3 class="text-lg font-bold flex items-center gap-2 text-yellow-400 uppercase tracking-widest border-b border-yellow-900/40 pb-2">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        How to Actually Get Headshots
+      </h3>
+      <div class="bg-yellow-950/20 border border-yellow-700/30 rounded-xl p-4 text-xs font-mono text-yellow-200 leading-relaxed">
+        &#x26A0;&#xFE0F; These numbers make your aim <span class="text-white font-bold">fast enough</span> to headshot - but you still need to do the drag move. The sensitivity alone does NOT auto-headshot.
+      </div>
+      <div class="space-y-2">
+        ${dragSteps.map(s => `
+          <div class="flex gap-3 p-3 rounded-xl border ${s.bg}">
+            <span class="text-2xl font-black font-mono ${s.color} w-7 shrink-0">${s.step}</span>
+            <div>
+              <p class="font-bold text-sm ${s.color}">${s.title}</p>
+              <p class="text-gray-300 text-xs font-mono mt-0.5">${s.desc}</p>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+      <div class="bg-black/60 border border-gray-800 rounded-xl p-3 text-xs font-mono text-gray-400">
+        &#x1F4A1; <span class="text-white font-bold">Why it works:</span> Your sensitivity is set so that a short upward drag of ~1-2 cm moves the crosshair exactly from chest to head. Any less = yellow shot. Any more = miss overhead. The practice drills below will calibrate your exact drag distance.
+      </div>
+    </section>
+
+    <!-- Practice Drills -->
+    <section class="animate-fade-in space-y-4 stagger-5">
+      <h3 class="text-lg font-bold flex items-center gap-2 text-purple-400 uppercase tracking-widest border-b border-purple-900/50 pb-2">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6.5 6.5 11 11"/><path d="m21 21-1-1"/><path d="m3 3 1 1"/><path d="m18 22 4-4"/><path d="m2 6 4-4"/><path d="m3 10 7-7"/><path d="m14 21 7-7"/></svg>
+        Practice Drill Guide
+      </h3>
+      <p class="text-xs text-gray-500 font-mono">Calibrated for your device tier - do these drills to lock in red headshots without any hack</p>
+      <div class="space-y-4">${drillsHtml}</div>
+      <p class="text-xs text-gray-600 font-mono text-center pt-2">Give your sensitivity at least 3 days before judging - muscle memory takes time</p>
+    </section>
+
+    <!-- Graphics -->
+    <section class="animate-fade-in space-y-4 stagger-6">
+      <h3 class="text-lg font-bold flex items-center gap-2 text-purple-400 uppercase tracking-widest border-b border-purple-900/50 pb-2">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="10" y1="12" y2="12"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="15" x2="15.01" y1="13" y2="13"/><line x1="18" x2="18.01" y1="11" y2="11"/><rect width="20" height="12" x="2" y="6" rx="2"/></svg>
+        In-Game Graphics & Controls
+      </h3>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 font-mono text-sm">
+        ${[{ label: "FPS", val: r.graphics.fps }, { label: "Graphics", val: r.graphics.graphics }, { label: "High Res", val: r.graphics.highRes }, { label: "Shadow", val: r.graphics.shadow }].map(item => `
+          <div class="bg-black/40 border border-gray-800 rounded-xl p-3 text-center">
+            <span class="text-gray-500 text-xs block mb-1 uppercase tracking-wider">${item.label}</span>
+            <span class="${item.val === 'Off' ? 'text-gray-500' : 'text-white'} font-bold">${item.val}</span>
+          </div>
+        `).join('')}
+      </div>
+    </section>
+
+    <!-- System Tweaks -->
+    <section class="animate-fade-in space-y-4 stagger-7">
+      <h3 class="text-lg font-bold flex items-center gap-2 text-purple-400 uppercase tracking-widest border-b border-purple-900/50 pb-2">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
+        ${r.isIOS ? "iOS System Tweaks" : "Android System Tweaks"}
+      </h3>
+      <div class="flex flex-wrap gap-2 text-xs font-mono">
+        <span class="px-2 py-1 rounded bg-purple-900/30 border border-purple-700/40 text-purple-300">Apply before playing for best results</span>
+        <span class="px-2 py-1 rounded bg-yellow-900/20 border border-yellow-700/30 text-yellow-400">Marked optional = skip if your phone doesn't have it</span>
+      </div>
+      <div class="space-y-3">${tweaksHtml}</div>
+    </section>
+
+    <!-- Report -->
+    <section class="animate-fade-in space-y-3 stagger-8">
+      <h3 class="text-lg font-bold flex items-center gap-2 text-purple-400 uppercase tracking-widest border-b border-purple-900/50 pb-2">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></svg>
+        Report
+      </h3>
+      ${reportHtml}
+    </section>
+
+    <!-- Action Buttons -->
+    <div class="animate-fade-in pt-6 border-t border-purple-900/30 flex flex-col sm:flex-row gap-3 justify-center">
+      <button onclick="handleCopy()" class="flex-1 sm:flex-none px-8 h-12 bg-black border border-purple-600/60 hover:border-purple-400 hover:bg-purple-900/20 text-purple-300 hover:text-white font-mono text-sm uppercase tracking-widest transition-all rounded-lg flex items-center justify-center gap-2">
+        <span id="copyIcon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+        </span>
+        <span id="copyText">Copy Config</span>
+      </button>
+      <button onclick="handleWhatsApp()" class="flex-1 sm:flex-none px-8 h-12 bg-[#25D366] hover:bg-[#1ebe5d] text-black font-bold font-mono text-sm uppercase tracking-widest transition-all shadow-whatsapp rounded-lg flex items-center justify-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/></svg>
+        Share on WhatsApp
+      </button>
+      <button onclick="handleSaveImage()" id="saveImageBtn" class="flex-1 sm:flex-none px-8 h-12 bg-black border border-[#ff2222]/40 hover:border-[#ff2222]/80 hover:bg-[#ff2222]/10 text-[#ff8888] hover:text-white font-mono text-sm uppercase tracking-widest transition-all disabled:opacity-50 rounded-lg flex items-center justify-center gap-2">
+        <span id="saveImageIcon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+        </span>
+        <span id="saveImageText">Save as Image</span>
+      </button>
+    </div>
+  `;
+
+  // Scroll to results
+  setTimeout(() => {
+    container.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 100);
+}
+
+
+// ==================== ACTION HANDLERS ====================
+
+function setGameMode(mode) {
+  state.gameMode = mode;
+  renderResults();
+}
+
+function setWeaponCategory(cat) {
+  state.weaponCategory = cat;
+  if (cat === "All") state.weaponKey = null;
+  renderResults();
+}
+
+function setWeaponKey(key) {
+  state.weaponKey = state.weaponKey === key ? null : key;
+  renderResults();
+}
+
+function toggleRecoil() {
+  state.recoilMode = !state.recoilMode;
+  renderResults();
+}
+
+function adjustGeneral(val) {
+  state.generalAdjust += val;
+  renderResults();
+}
+
+function resetAdjust() {
+  state.generalAdjust = 0;
+  renderResults();
+}
+
+function setReportPhase(phase) {
+  state.reportPhase = phase;
+  renderResults();
+}
+
+function handleRecalibrate(direction) {
+  const adjustment = direction === "under" ? 5 : -5;
+  state.reportBias += adjustment;
+  state.reportPhase = "recalibrating";
+  renderResults();
+
+  setTimeout(() => {
+    const parsedDpi = state.dpi ? parseInt(state.dpi) : undefined;
+    state.results = generateSensitivityData(state.model, parseInt(state.ram), parseInt(state.year), parsedDpi, state.reportBias, state.dpiMode, state.playStyle);
+    state.generalAdjust = 0;
+    state.reportPhase = "done";
+    renderResults();
+  }, 1000);
+}
+
+function buildConfigText() {
+  const r = state.results;
+  const dpiLine = r.deviceInfo.recommendedDpi ? `\u2022 \u26A0\uFE0F Set Smallest Width to: ${r.deviceInfo.recommendedDpi}dp (Developer Options \u2192 Minimum Width)\n` : "";
+  const fireLine = r.deviceInfo.fireButtonSize ? `\u2022 Fire Button Size: ${r.deviceInfo.fireButtonSize}\n` : "";
+
+  const tweaksText = r.tweaks.map((t, i) => `${i + 1}. ${t.step}${t.optional ? " (skip if not available)" : ""}`).join("\n");
+
+  const drillsText = r.drills.map((d, i) =>
+    `DRILL ${i + 1}: ${d.name}\nWhere: ${d.where}\n${d.steps.map((s, si) => `  ${si + 1}. ${s}`).join("\n")}\nReps: ${d.reps}`
+  ).join("\n\n");
+
+  return `Luxe Uxit Sensi | OB56\n\n\uD83D\uDCF1 DEVICE INFORMATION
+\u2022 Model: ${r.deviceInfo.model}
+\u2022 System: ${r.deviceInfo.system}
+${dpiLine}${fireLine}\uD83C\uDFAF SENSITIVITY SETTINGS (0\u2013200)
+\u2014 General: ${r.sensitivity.general}
+\u2014 Red Dot: ${r.sensitivity.redDot}
+\u2014 2x Scope: ${r.sensitivity.scope2x}
+\u2014 4x Scope: ${r.sensitivity.scope4x}
+\u2014 Free Look: ${r.sensitivity.freeLook}
+\u2014 Sniper Scope: ${r.sensitivity.sniperScope}
+
+\uD83C\uDFAE IN-GAME GRAPHICS & CONTROLS
+\u2014 FPS: ${r.graphics.fps}
+\u2014 Graphics: ${r.graphics.graphics}
+\u2014 High Res: ${r.graphics.highRes}
+\u2014 Shadow: ${r.graphics.shadow}
+
+\u2699\uFE0F SYSTEM TWEAKS (do these before playing)
+${tweaksText}
+
+\uD83C\uDFCB\uFE0F PRACTICE DRILL GUIDE
+${drillsText}
+
+\u23F1 Give your sensitivity 3 days before judging \u2014 muscle memory takes time`;
+}
+
+function handleCopy() {
+  if (!state.results) return;
+  const text = buildConfigText();
+  navigator.clipboard.writeText(text).then(() => {
+    state.copied = true;
+    document.getElementById('copyText').textContent = 'Copied!';
+    document.getElementById('copyText').classList.add('text-green-400');
+    document.getElementById('copyIcon').innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+    setTimeout(() => {
+      state.copied = false;
+      document.getElementById('copyText').textContent = 'Copy Config';
+      document.getElementById('copyText').classList.remove('text-green-400');
+      document.getElementById('copyIcon').innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>';
+    }, 2500);
+  });
+}
+
+function handleWhatsApp() {
+  if (!state.results) return;
+  const text = buildConfigText();
+  window.open(`https://wa.me/2348156821019?text=${encodeURIComponent(text)}`, "_blank");
+}
+
+async function handleSaveImage() {
+  if (!state.results) return;
+  const card = document.getElementById('resultsCard');
+  const btn = document.getElementById('saveImageBtn');
+  const btnText = document.getElementById('saveImageText');
+  const btnIcon = document.getElementById('saveImageIcon');
+
+  btn.disabled = true;
+  btnText.textContent = 'Saving...';
+  btnIcon.innerHTML = '<svg class="animate-spin w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>';
+
+  try {
+    // Use html2canvas-like approach with dom-to-image or canvas
+    const canvas = await htmlToCanvas(card);
+    const link = document.createElement('a');
+    link.download = 'luxe-uxit-sensi-config.png';
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+  } catch (e) {
+    console.error('Failed to save image:', e);
+    alert('Could not save image. Try using Copy Config instead.');
+  } finally {
+    btn.disabled = false;
+    btnText.textContent = 'Save as Image';
+    btnIcon.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>';
+  }
+}
+
+// Simple html to canvas converter (no external lib needed)
+async function htmlToCanvas(element) {
+  // Use the modern html-to-image approach via CDN
+  if (typeof htmlToImage !== 'undefined') {
+    const dataUrl = await htmlToImage.toPng(element, { backgroundColor: '#0a0a0f', pixelRatio: 2 });
+    const img = new Image();
+    img.src = dataUrl;
+    await new Promise(r => img.onload = r);
+    const canvas = document.createElement('canvas');
+    canvas.width = img.width;
+    canvas.height = img.height;
+    canvas.getContext('2d').drawImage(img, 0, 0);
+    return canvas;
+  }
+
+  // Fallback: load html-to-image dynamically
+  return new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = 'https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.min.js';
+    script.onload = async () => {
+      try {
+        const dataUrl = await htmlToImage.toPng(element, { backgroundColor: '#0a0a0f', pixelRatio: 2 });
+        const img = new Image();
+        img.src = dataUrl;
+        await new Promise(r => img.onload = r);
+        const canvas = document.createElement('canvas');
+        canvas.width = img.width;
+        canvas.height = img.height;
+        canvas.getContext('2d').drawImage(img, 0, 0);
+        resolve(canvas);
+      } catch (e) {
+        reject(e);
+      }
+    };
+    script.onerror = reject;
+    document.head.appendChild(script);
+  });
+}
+
+// Pre-load html-to-image library
+(function() {
+  const script = document.createElement('script');
+  script.src = 'https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.min.js';
+  document.head.appendChild(script);
+})();
+
+</script>
+</body>
+</html>
